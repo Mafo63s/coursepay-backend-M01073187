@@ -10,6 +10,7 @@ const ordersRouter = require('./routes/orders');
 const searchRouter = require('./routes/search');
 const teachersRouter = require('./routes/teachers');
 const enrolmentRouter = require('./routes/enrolment');
+const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -32,6 +33,8 @@ app.use('/orders', ordersRouter);
 app.use('/search', searchRouter);
 app.use('/teachers', teachersRouter);
 app.use('/enrolment', enrolmentRouter);
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 /**
  * Connects to MongoDB Atlas and starts the Express HTTP listener.
