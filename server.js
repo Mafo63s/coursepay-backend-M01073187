@@ -7,6 +7,7 @@ const requestLogger = require('./middleware/logger');
 const imageMiddleware = require('./middleware/imageStatic');
 const lessonsRouter = require('./routes/lessons');
 const ordersRouter = require('./routes/orders');
+const searchRouter = require('./routes/search');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -26,6 +27,7 @@ app.get('/', (req, res) => {
 
 app.use('/lessons', lessonsRouter);
 app.use('/orders', ordersRouter);
+app.use('/search', searchRouter);
 
 /**
  * Connects to MongoDB Atlas and starts the Express HTTP listener.
