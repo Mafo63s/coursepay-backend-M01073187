@@ -2,7 +2,7 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 
-const { connectToDatabase, getDb } = require('./db');
+const { connectToDatabase } = require('./db');
 const requestLogger = require('./middleware/logger');
 const imageMiddleware = require('./middleware/imageStatic');
 
@@ -21,6 +21,7 @@ app.get('/', (req, res) => {
     status: 'online'
   });
 });
+
 
 /**
  * Connects to MongoDB Atlas and starts the Express HTTP listener.
