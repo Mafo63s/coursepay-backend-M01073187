@@ -5,6 +5,7 @@ require('dotenv').config();
 const { connectToDatabase } = require('./db');
 const requestLogger = require('./middleware/logger');
 const imageMiddleware = require('./middleware/imageStatic');
+const lessonsRouter = require('./routes/lessons');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -22,6 +23,7 @@ app.get('/', (req, res) => {
   });
 });
 
+app.use('/lessons', lessonsRouter);
 
 /**
  * Connects to MongoDB Atlas and starts the Express HTTP listener.
