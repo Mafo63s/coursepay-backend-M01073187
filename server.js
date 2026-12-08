@@ -3,10 +3,12 @@ const cors = require('cors');
 require('dotenv').config();
 
 const { connectToDatabase, getDb } = require('./db');
+const requestLogger = require('./middleware/logger');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.use(requestLogger);
 app.use(cors());
 app.use(express.json());
 
