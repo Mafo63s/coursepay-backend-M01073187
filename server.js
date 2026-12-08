@@ -1,0 +1,37 @@
+const express = require('express');
+const cors = require('cors');
+require('dotenv').config();
+
+const { connectToDatabase, getDb } = require('./db');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(cors());
+app.use(express.json());
+
+app.get('/', (req, res) => {
+  res.json({
+    service: 'Coursepay After-School Enrichment API',
+    studentId: 'M01073187',
+    status: 'online'
+  });
+});
+
+/**
+ * Connects to MongoDB Atlas and starts the Express HTTP listener.
+ * @returns {Promise<void>}
+ */
+async function startServer() {
+  try {
+    await connectToDatabase();
+    app.listen(PORT, () => {
+      console.log(`Coursepay server listening on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error('Failed to start Coursepay server:', error.message);
+    process.exit(1);
+  }
+}
+
+startServer();
